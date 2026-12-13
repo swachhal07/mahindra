@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, Mail, MapPin, ChevronDown } from 'lucide-react';
 import mahindraLogo from '../assets/mahindra-logo-03-freelogovectors-net_-640x400.png';
 import dugarLogo from '../assets/dugar-logo.png';
+import dugarLogoWhiteText from '../assets/dugar-logo-white-text.png';
 import { useT } from '../utils/i18n';
 
 export default function Navbar({ currentPage, setCurrentPage }) {
@@ -194,11 +195,23 @@ export default function Navbar({ currentPage, setCurrentPage }) {
                   className="flex items-center gap-4 cursor-pointer select-none flex-shrink-0"
                   onClick={() => handleNavClick('home')}
                 >
-                  <img
-                    src={dugarLogo}
-                    alt="MV Dugar Group"
-                    className="h-11 md:h-14 w-auto object-contain"
-                  />
+                  {/* Red wordmark on the white bar; white wordmark over the
+                      hero (the circle is identical in both). Both stay
+                      mounted so the swap is a crossfade with no image load
+                      on first hover. */}
+                  <span className="relative block flex-shrink-0">
+                    <img
+                      src={dugarLogo}
+                      alt="MV Dugar Group"
+                      className={`h-11 md:h-14 w-auto object-contain transition-opacity duration-300 ${useDarkContent ? 'opacity-100' : 'opacity-0'}`}
+                    />
+                    <img
+                      src={dugarLogoWhiteText}
+                      alt=""
+                      aria-hidden="true"
+                      className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${useDarkContent ? 'opacity-0' : 'opacity-100'}`}
+                    />
+                  </span>
                   <span
                     aria-hidden="true"
                     className="h-8 md:h-10 w-px"
